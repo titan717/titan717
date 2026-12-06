@@ -7,8 +7,8 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Te
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style><rect width="1200" height="420" rx="28" fill="#000000"/>
-<text x="600" y="150" text-anchor="middle" font-size="30" font-weight="600" class="up sub" style="animation-delay:0.00s">titan717</text>
-<text x="600" y="238" text-anchor="middle" font-size="76" font-weight="700" letter-spacing="-2.4" class="up" style="animation-delay:0.08s">Ideas, shipped.</text>
-<text x="600" y="296" text-anchor="middle" font-size="26" font-weight="400" class="up sub" style="animation-delay:0.16s">Streaming apps, media APIs and calm messaging tools,</text>
-<text x="600" y="332" text-anchor="middle" font-size="26" font-weight="400" class="up sub" style="animation-delay:0.24s">designed and built end to end since August 2026.</text>
-</svg>
+<text x="600" y="130" text-anchor="middle" font-size="30" font-weight="600" class="up sub" style="animation-delay:0.00s">titan717</text>
+<text x="600" y="218" text-anchor="middle" font-size="76" font-weight="700" letter-spacing="-2.4" class="up" style="animation-delay:0.08s">Ideas, shipped.</text>
+<text x="600" y="276" text-anchor="middle" font-size="26" font-weight="400" class="up sub" style="animation-delay:0.16s">Streaming apps, media APIs and calm messaging tools,</text>
+<text x="600" y="312" text-anchor="middle" font-size="26" font-weight="400" class="up sub" style="animation-delay:0.24s">designed and built end to end since August 2026.</text>
+<g class="up" style="animation-delay:0.32s"><text x="600" y="383" text-anchor="middle" font-size="19" font-weight="600" class="blue">Latest release: Mercury v2026.12.3, 6 December</text></g></svg>

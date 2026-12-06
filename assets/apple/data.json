@@ -1,18 +1,18 @@
 {
  "generated": "2026-12-06",
  "joined": "2026-08-19",
- "commits": 2124,
+ "commits": 2130,
  "pulls": 150,
- "contributions": 2298,
+ "contributions": 2304,
  "active_repos": 16,
  "public_repos": 16,
  "releases": 70,
- "lines": 264023,
+ "lines": 264213,
  "languages": {
-  "TypeScript": 181819,
-  "CSS": 35962,
+  "TypeScript": 181997,
+  "CSS": 35973,
   "Go": 32123,
-  "JavaScript": 6292,
+  "JavaScript": 6293,
   "Python": 2703,
   "Kotlin": 2035,
   "Shell": 1617,
@@ -24,82 +24,740 @@
   "Absolute-cinema": {
    "releases": 0,
    "lines": 0,
-   "stars": 0
+   "stars": 0,
+   "commits": 1,
+   "tools": [],
+   "created": "2026-09-14",
+   "pushed": "2026-09-14",
+   "languages": {},
+   "shipped": []
   },
   "ai.secrets": {
    "releases": 1,
    "lines": 12906,
-   "stars": 1
+   "stars": 1,
+   "commits": 41,
+   "tools": [
+    "typescript",
+    "javascript",
+    "nodedotjs",
+    "fastify",
+    "githubactions",
+    "docker",
+    "pnpm",
+    "vitest"
+   ],
+   "created": "2026-11-27",
+   "pushed": "2026-12-06",
+   "languages": {
+    "TypeScript": 11881,
+    "JavaScript": 816,
+    "Shell": 209
+   },
+   "shipped": [
+    {
+     "tag": "v0.3.1",
+     "name": "secrets-ai 0.3.1",
+     "date": "2026-12-06"
+    }
+   ]
   },
   "api.secrets": {
    "releases": 0,
-   "lines": 20101,
-   "stars": 1
+   "lines": 20140,
+   "stars": 1,
+   "commits": 60,
+   "tools": [
+    "typescript",
+    "css",
+    "react",
+    "vite",
+    "reactrouter",
+    "lucide",
+    "nodedotjs",
+    "fastify",
+    "postgresql",
+    "redis",
+    "livekit",
+    "jsonwebtokens",
+    "vercel",
+    "githubactions",
+    "docker",
+    "railway",
+    "render",
+    "vitest"
+   ],
+   "created": "2026-11-26",
+   "pushed": "2026-12-06",
+   "languages": {
+    "TypeScript": 18403,
+    "CSS": 1588,
+    "Shell": 84,
+    "JavaScript": 37
+   },
+   "shipped": []
   },
   "asset": {
    "releases": 0,
    "lines": 0,
-   "stars": 0
+   "stars": 0,
+   "commits": 7,
+   "tools": [],
+   "created": "2026-10-05",
+   "pushed": "2026-10-08",
+   "languages": {},
+   "shipped": []
   },
   "cinema": {
    "releases": 0,
    "lines": 0,
-   "stars": 0
+   "stars": 0,
+   "commits": 1,
+   "tools": [],
+   "created": "2026-09-14",
+   "pushed": "2026-09-14",
+   "languages": {},
+   "shipped": []
   },
   "dawghwa": {
    "releases": 0,
    "lines": 28139,
-   "stars": 1
+   "stars": 1,
+   "commits": 141,
+   "tools": [
+    "typescript",
+    "javascript",
+    "python",
+    "css",
+    "react",
+    "vite",
+    "reactrouter",
+    "reactquery",
+    "lucide",
+    "pwa",
+    "nodedotjs",
+    "android",
+    "capacitor",
+    "vercel",
+    "githubactions",
+    "vitest",
+    "testinglibrary",
+    "eslint"
+   ],
+   "created": "2026-11-16",
+   "pushed": "2026-11-24",
+   "languages": {
+    "TypeScript": 19187,
+    "CSS": 7590,
+    "JavaScript": 1164,
+    "Python": 121
+   },
+   "shipped": []
   },
   "dawghwa.api": {
    "releases": 0,
    "lines": 34482,
-   "stars": 0
+   "stars": 0,
+   "commits": 707,
+   "tools": [
+    "typescript",
+    "javascript",
+    "react",
+    "nextdotjs",
+    "tailwindcss",
+    "nodedotjs",
+    "zod",
+    "cheerio",
+    "vercel",
+    "githubactions",
+    "docker",
+    "vitest",
+    "eslint"
+   ],
+   "created": "2026-11-16",
+   "pushed": "2026-11-30",
+   "languages": {
+    "TypeScript": 34327,
+    "JavaScript": 132,
+    "CSS": 23
+   },
+   "shipped": []
   },
   "docs.secrets": {
    "releases": 0,
    "lines": 0,
-   "stars": 1
+   "stars": 1,
+   "commits": 5,
+   "tools": [],
+   "created": "2026-11-26",
+   "pushed": "2026-11-28",
+   "languages": {},
+   "shipped": []
   },
   "invstock": {
    "releases": 0,
    "lines": 9358,
-   "stars": 1
+   "stars": 1,
+   "commits": 134,
+   "tools": [
+    "typescript",
+    "javascript",
+    "css",
+    "react",
+    "nextdotjs",
+    "tailwindcss",
+    "lucide",
+    "pwa",
+    "nodedotjs",
+    "githubactions",
+    "vitest",
+    "testinglibrary"
+   ],
+   "created": "2026-11-02",
+   "pushed": "2026-11-15",
+   "languages": {
+    "TypeScript": 8486,
+    "CSS": 819,
+    "JavaScript": 53
+   },
+   "shipped": []
   },
   "mercury": {
    "releases": 1,
-   "lines": 106511,
-   "stars": 2
+   "lines": 106662,
+   "stars": 2,
+   "commits": 137,
+   "tools": [
+    "typescript",
+    "go",
+    "javascript",
+    "rust",
+    "python",
+    "css",
+    "html5",
+    "react",
+    "vite",
+    "tailwindcss",
+    "reactrouter",
+    "reactquery",
+    "lucide",
+    "framer",
+    "nodedotjs",
+    "supabase",
+    "jsonwebtokens",
+    "android",
+    "capacitor",
+    "tauri",
+    "vercel",
+    "githubactions",
+    "pnpm",
+    "vitest",
+    "testinglibrary",
+    "eslint"
+   ],
+   "created": "2026-11-24",
+   "pushed": "2026-12-06",
+   "languages": {
+    "TypeScript": 48293,
+    "Go": 32123,
+    "CSS": 20083,
+    "JavaScript": 2913
+   },
+   "shipped": [
+    {
+     "tag": "v2026.12.3",
+     "name": "Mercury 2026.12.3",
+     "date": "2026-12-06"
+    }
+   ]
   },
   "movieapi": {
    "releases": 0,
    "lines": 5817,
-   "stars": 1
+   "stars": 1,
+   "commits": 391,
+   "tools": [
+    "typescript",
+    "nodedotjs",
+    "hono",
+    "zod",
+    "openapiinitiative",
+    "vercel",
+    "githubactions",
+    "vitest"
+   ],
+   "created": "2026-09-25",
+   "pushed": "2026-11-15",
+   "languages": {
+    "TypeScript": 5817
+   },
+   "shipped": []
   },
   "Panda.fun": {
    "releases": 68,
    "lines": 32615,
-   "stars": 6
+   "stars": 6,
+   "commits": 1634,
+   "tools": [
+    "typescript",
+    "javascript",
+    "kotlin",
+    "python",
+    "css",
+    "html5",
+    "react",
+    "vite",
+    "reactrouter",
+    "preact",
+    "threedotjs",
+    "swr",
+    "nodedotjs",
+    "android",
+    "vercel",
+    "githubactions",
+    "vitest",
+    "testinglibrary",
+    "eslint"
+   ],
+   "created": "2026-08-23",
+   "pushed": "2026-11-30",
+   "languages": {
+    "TypeScript": 25916,
+    "CSS": 2873,
+    "Kotlin": 2035,
+    "JavaScript": 732
+   },
+   "shipped": [
+    {
+     "tag": "v1.5.0",
+     "name": "Panda.fun Android TV v1.5.0",
+     "date": "2026-11-16"
+    },
+    {
+     "tag": "v1.4.0",
+     "name": "Panda.fun Android TV v1.4.0",
+     "date": "2026-11-15"
+    },
+    {
+     "tag": "v1.3.1",
+     "name": "Panda.fun Android TV v1.3.1",
+     "date": "2026-11-14"
+    },
+    {
+     "tag": "v1.3.0",
+     "name": "Panda.fun Android TV v1.3.0",
+     "date": "2026-11-14"
+    },
+    {
+     "tag": "v1.2.9",
+     "name": "Panda.fun Android TV v1.2.9",
+     "date": "2026-11-11"
+    },
+    {
+     "tag": "v1.2.8",
+     "name": "Panda.fun Android TV v1.2.8",
+     "date": "2026-11-10"
+    },
+    {
+     "tag": "v1.2.6",
+     "name": "Panda.fun Android TV v1.2.6",
+     "date": "2026-11-09"
+    },
+    {
+     "tag": "v1.2.5",
+     "name": "Panda.fun Android TV v1.2.5",
+     "date": "2026-11-09"
+    },
+    {
+     "tag": "v1.2.4",
+     "name": "Panda.fun Android TV v1.2.4",
+     "date": "2026-11-09"
+    },
+    {
+     "tag": "v1.2.3",
+     "name": "Panda.fun Android TV v1.2.3",
+     "date": "2026-11-09"
+    },
+    {
+     "tag": "v1.2.2",
+     "name": "Panda.fun Android TV v1.2.2",
+     "date": "2026-11-09"
+    },
+    {
+     "tag": "v1.2.1",
+     "name": "Panda.fun Android TV v1.2.1",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.2.0",
+     "name": "Panda.fun Android TV v1.2.0",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.9",
+     "name": "Panda.fun Android TV v1.1.9",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.8",
+     "name": "Panda.fun Android TV v1.1.8",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.7",
+     "name": "Panda.fun Android TV v1.1.7",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.6",
+     "name": "Panda.fun Android TV v1.1.6",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.5",
+     "name": "Panda.fun Android TV v1.1.5",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.4",
+     "name": "Panda.fun Android TV v1.1.4",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.3",
+     "name": "Panda.fun Android TV v1.1.3",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.2",
+     "name": "Panda.fun Android TV v1.1.2",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.1",
+     "name": "Panda.fun Android TV v1.1.1",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.1.0",
+     "name": "Panda.fun Android TV v1.1.0",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.9",
+     "name": "Panda.fun Android TV v1.0.9",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.8",
+     "name": "Panda.fun Android TV v1.0.8",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.7",
+     "name": "Panda.fun Android TV v1.0.7",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.6",
+     "name": "Panda.fun Android TV v1.0.6",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.5",
+     "name": "Panda.fun Android TV v1.0.5",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.4",
+     "name": "Panda.fun Android TV v1.0.4",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.3",
+     "name": "Panda.fun Android TV v1.0.3",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.2",
+     "name": "Panda.fun Android TV v1.0.2",
+     "date": "2026-11-08"
+    },
+    {
+     "tag": "v1.0.1",
+     "name": "Panda.fun Android TV v1.0.1",
+     "date": "2026-11-07"
+    },
+    {
+     "tag": "v1.0.0",
+     "name": "Panda.fun Android TV v1.0.0",
+     "date": "2026-11-07"
+    },
+    {
+     "tag": "v0.0.8-beta.1237",
+     "name": "MyPanda Android 0.0.8-beta.1237",
+     "date": "2026-11-01"
+    },
+    {
+     "tag": "v0.0.8-beta.1236",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1236",
+     "date": "2026-10-31"
+    },
+    {
+     "tag": "v0.0.8-beta.1234",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1234",
+     "date": "2026-10-31"
+    },
+    {
+     "tag": "v0.0.8-beta.1233",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1233",
+     "date": "2026-10-21"
+    },
+    {
+     "tag": "v0.0.8-beta.1226",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1226",
+     "date": "2026-10-20"
+    },
+    {
+     "tag": "v0.0.8-beta.1225",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1225",
+     "date": "2026-10-20"
+    },
+    {
+     "tag": "v0.0.8-beta.1224",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1224",
+     "date": "2026-10-20"
+    },
+    {
+     "tag": "v0.0.8-beta.1219",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1219",
+     "date": "2026-10-20"
+    },
+    {
+     "tag": "v0.0.8-beta.1218",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1218",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1217",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1217",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1216",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1216",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1215",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1215",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1214",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1214",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1213",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1213",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1212",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1212",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1211",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1211",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1210",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1210",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1209",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1209",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1208",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1208",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.8-beta.1207",
+     "name": "Panda.fun Android TV Beta v0.0.8-beta.1207",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.7",
+     "name": "Panda.fun Android TV v0.0.7",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.6",
+     "name": "Panda.fun Android TV v0.0.6",
+     "date": "2026-10-17"
+    },
+    {
+     "tag": "v0.0.5",
+     "name": "Panda.fun Android TV v0.0.5",
+     "date": "2026-10-08"
+    },
+    {
+     "tag": "v0.0.4",
+     "name": "Kinoma Android TV v0.0.4",
+     "date": "2026-09-26"
+    },
+    {
+     "tag": "v0.0.3",
+     "name": "Kinoma Android TV v0.0.3",
+     "date": "2026-09-23"
+    },
+    {
+     "tag": "v0.0.2",
+     "name": "Kinoma Android TV v0.0.2",
+     "date": "2026-09-22"
+    },
+    {
+     "tag": "v0.0.1",
+     "name": "Kinoma Android TV v0.0.1",
+     "date": "2026-09-22"
+    },
+    {
+     "tag": "kinoma-build-49",
+     "name": "Kinoma Android TV Build 49",
+     "date": "2026-09-22"
+    },
+    {
+     "tag": "kinoma-build-48",
+     "name": "Kinoma Android TV Build 48",
+     "date": "2026-09-22"
+    },
+    {
+     "tag": "kinoma-build-47",
+     "name": "Kinoma Android TV Build 47",
+     "date": "2026-09-21"
+    },
+    {
+     "tag": "kinoma-build-46",
+     "name": "Kinoma Android TV Build 46",
+     "date": "2026-09-21"
+    },
+    {
+     "tag": "kinoma-build-44",
+     "name": "Kinoma Android TV Build 44",
+     "date": "2026-09-21"
+    },
+    {
+     "tag": "kinoma-build-43",
+     "name": "Kinoma Android TV Build 43",
+     "date": "2026-09-21"
+    },
+    {
+     "tag": "kinoma-build-42",
+     "name": "Kinoma Android TV Build 42",
+     "date": "2026-09-21"
+    },
+    {
+     "tag": "kinoma-build-41",
+     "name": "Kinoma Android TV Build 41",
+     "date": "2026-09-21"
+    }
+   ]
   },
   "titan717": {
    "releases": 0,
    "lines": 348,
-   "stars": 1
+   "stars": 1,
+   "commits": 13,
+   "tools": [
+    "python",
+    "githubactions"
+   ],
+   "created": "2026-11-15",
+   "pushed": "2026-12-06",
+   "languages": {
+    "Python": 348
+   },
+   "shipped": []
   },
   "titan717.github.io": {
    "releases": 0,
    "lines": 641,
-   "stars": 1
+   "stars": 1,
+   "commits": 5,
+   "tools": [
+    "javascript",
+    "css",
+    "html5"
+   ],
+   "created": "2026-08-19",
+   "pushed": "2026-12-06",
+   "languages": {
+    "CSS": 254,
+    "HTML": 223,
+    "JavaScript": 164
+   },
+   "shipped": []
   },
   "titanembed": {
    "releases": 0,
    "lines": 12801,
-   "stars": 0
+   "stars": 0,
+   "commits": 5,
+   "tools": [
+    "typescript",
+    "javascript",
+    "css",
+    "html5",
+    "react",
+    "vite",
+    "nodedotjs",
+    "vercel",
+    "githubactions",
+    "vitest",
+    "eslint",
+    "prettier"
+   ],
+   "created": "2026-11-10",
+   "pushed": "2026-11-10",
+   "languages": {
+    "TypeScript": 9384,
+    "CSS": 2743,
+    "HTML": 339,
+    "JavaScript": 282
+   },
+   "shipped": []
   },
   "voice.secretsapi": {
    "releases": 0,
    "lines": 304,
-   "stars": 1
+   "stars": 1,
+   "commits": 4,
+   "tools": [
+    "typescript",
+    "nodedotjs",
+    "fastify",
+    "livekit",
+    "vercel",
+    "githubactions",
+    "docker",
+    "pnpm",
+    "railway",
+    "render"
+   ],
+   "created": "2026-11-26",
+   "pushed": "2026-12-05",
+   "languages": {
+    "TypeScript": 303,
+    "HTML": 1
+   },
+   "shipped": []
   }
  },
  "days": [
@@ -541,7 +1199,7 @@
   },
   {
    "date": "2026-12-06",
-   "contributionCount": 43
+   "contributionCount": 49
   }
  ]
 }

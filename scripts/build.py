@@ -33,9 +33,9 @@ FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Hel
 
 THEMES = {
     "light": dict(bg="#ffffff", tile="#f5f5f7", ink="#1d1d1f", sub="#6e6e73", faint="#d2d2d7",
-                  blue="#0071e3", empty="#e8e8ed", scale=["#e8e8ed", "#b9d6f7", "#6fb0f0", "#2f8ae8", "#0071e3"]),
+                  blue="#0071e3", empty="#e8e8ed", chip="#ffffff", scale=["#e8e8ed", "#b9d6f7", "#6fb0f0", "#2f8ae8", "#0071e3"]),
     "dark": dict(bg="#000000", tile="#1d1d1f", ink="#f5f5f7", sub="#a1a1a6", faint="#424245",
-                 blue="#2997ff", empty="#2c2c2e", scale=["#2c2c2e", "#0b3a66", "#0f5ea8", "#1f7fdc", "#2997ff"]),
+                 blue="#2997ff", empty="#2c2c2e", chip="#2c2c2e", scale=["#2c2c2e", "#0b3a66", "#0f5ea8", "#1f7fdc", "#2997ff"]),
 }
 
 LANG_COLORS = {"TypeScript": "#3178c6", "CSS": "#663399", "Go": "#00add8", "JavaScript": "#f1e05a",
@@ -99,6 +99,86 @@ EXT = {".ts": "TypeScript", ".tsx": "TypeScript", ".go": "Go", ".css": "CSS", ".
 SKIP = {"node_modules", "dist", "build", ".next", "vendor", ".git", "out", "coverage", "media"}
 
 
+# Tools: (icon slug, label, group, how to spot it in a repository)
+TOOLS = [
+    ("typescript", "TypeScript", "Languages", ("lang", "TypeScript")),
+    ("go", "Go", "Languages", ("lang", "Go")),
+    ("javascript", "JavaScript", "Languages", ("lang", "JavaScript")),
+    ("kotlin", "Kotlin", "Languages", ("lang", "Kotlin")),
+    ("rust", "Rust", "Languages", ("lang", "Rust")),
+    ("python", "Python", "Languages", ("lang", "Python")),
+    ("css", "CSS", "Languages", ("lang", "CSS")),
+    ("html5", "HTML", "Languages", ("lang", "HTML")),
+    ("react", "React", "Interface", ("dep", "react")),
+    ("vite", "Vite", "Interface", ("dep", "vite")),
+    ("nextdotjs", "Next.js", "Interface", ("dep", "next")),
+    ("tailwindcss", "Tailwind CSS", "Interface", ("dep", "tailwindcss")),
+    ("reactrouter", "React Router", "Interface", ("dep", "react-router-dom", "wouter")),
+    ("reactquery", "TanStack Query", "Interface", ("dep", "@tanstack/react-query")),
+    ("lucide", "Lucide", "Interface", ("dep", "lucide-react")),
+    ("pwa", "PWA", "Interface", ("dep", "vite-plugin-pwa"), ("file", "src/app/manifest.ts")),
+    ("preact", "Preact", "Interface", ("dep", "preact")),
+    ("threedotjs", "Three.js", "Interface", ("dep", "three")),
+    ("framer", "Motion", "Interface", ("dep", "framer-motion", "motion")),
+    ("swr", "SWR", "Interface", ("dep", "swr")),
+    ("nodedotjs", "Node.js", "Server", ("dep", "tsx", "@types/node")),
+    ("fastify", "Fastify", "Server", ("dep", "fastify")),
+    ("hono", "Hono", "Server", ("dep", "hono")),
+    ("zod", "Zod", "Server", ("dep", "zod")),
+    ("postgresql", "PostgreSQL", "Server", ("dep", "pg", "@electric-sql/pglite")),
+    ("supabase", "Supabase", "Server", ("dep", "@supabase/realtime-js", "@supabase/supabase-js")),
+    ("redis", "Redis", "Server", ("dep", "ioredis", "redis")),
+    ("livekit", "LiveKit", "Server", ("dep", "livekit-client", "livekit-server-sdk")),
+    ("jsonwebtokens", "JWT", "Server", ("dep", "jsonwebtoken", "jose"), ("text", "go.mod", "golang-jwt")),
+    ("openapiinitiative", "OpenAPI", "Server", ("file", "openapi")),
+    ("cheerio", "Cheerio", "Server", ("dep", "cheerio")),
+    ("android", "Android", "Ship", ("file", "android", "native/mobile/android")),
+    ("capacitor", "Capacitor", "Ship", ("dep", "@capacitor/core")),
+    ("tauri", "Tauri", "Ship", ("file", "native/desktop/src-tauri", "src-tauri")),
+    ("vercel", "Vercel", "Ship", ("file", "vercel.json")),
+    ("githubactions", "GitHub Actions", "Ship", ("file", ".github/workflows")),
+    ("docker", "Docker", "Ship", ("file", "Dockerfile")),
+    ("pnpm", "pnpm", "Ship", ("file", "pnpm-lock.yaml")),
+    ("railway", "Railway", "Ship", ("file", "railway.json")),
+    ("render", "Render", "Ship", ("file", "render.yaml")),
+    ("vitest", "Vitest", "Quality", ("dep", "vitest")),
+    ("testinglibrary", "Testing Library", "Quality", ("dep", "@testing-library/react")),
+    ("eslint", "ESLint", "Quality", ("dep", "eslint")),
+    ("prettier", "Prettier", "Quality", ("dep", "prettier")),
+]
+GROUPS = [("Languages", "What it is written in."), ("Interface", "What people see and touch."),
+          ("Server", "What answers the requests."), ("Ship", "How it reaches devices."),
+          ("Quality", "How it stays working.")]
+
+
+def tools_in(dest, loc):
+    deps = set()
+    for root, dirs, files in os.walk(dest):
+        dirs[:] = [d for d in dirs if d not in SKIP]
+        if root[len(str(dest)):].count(os.sep) > 4:
+            dirs[:] = []
+        if "package.json" in files:
+            try:
+                pj = json.load(open(os.path.join(root, "package.json")))
+                deps |= set(pj.get("dependencies") or {}) | set(pj.get("devDependencies") or {})
+            except (OSError, ValueError):
+                pass
+    found = []
+    for slug, _, _, *rules in TOOLS:
+        for kind, *vals in rules:
+            if kind == "lang" and loc.get(vals[0], 0) >= 40:
+                found.append(slug); break
+            if kind == "dep" and deps & set(vals):
+                found.append(slug); break
+            if kind == "file" and any((Path(dest) / v).exists() for v in vals):
+                found.append(slug); break
+            if kind == "text":
+                hits = [p for p in Path(dest).rglob(vals[0]) if "node_modules" not in p.parts]
+                if any(vals[1] in p.read_text(errors="ignore") for p in hits):
+                    found.append(slug); break
+    return found
+
+
 def lines_of_code(repo, tmp):
     dest = Path(tmp) / repo
     subprocess.run(["git", "clone", "-q", "--depth", "1", (f"https://x-access-token:{TOKEN}@github.com/{USER}/{repo}.git" if TOKEN else f"https://github.com/{USER}/{repo}.git"), str(dest)],
@@ -118,7 +198,7 @@ def lines_of_code(repo, tmp):
                 c[EXT[ext]] += sum(1 for line in open(p, errors="ignore") if line.strip())
             except OSError:
                 pass
-    return c
+    return c, tools_in(dest, c)
 
 
 def collect():
@@ -138,9 +218,26 @@ def collect():
             except Exception:
                 rel = 0
             releases += rel
-            loc = lines_of_code(n, tmp) if r["size"] else Counter()
+            loc, tools = lines_of_code(n, tmp) if r["size"] else (Counter(), [])
             langs += loc
-            per_repo[n] = dict(releases=rel, lines=sum(loc.values()), stars=r["stargazers_count"])
+            try:
+                commits = count(f"/repos/{USER}/{n}/commits") if r["size"] else 0
+            except Exception:
+                commits = 0
+            shipped = []
+            if rel:
+                try:
+                    shipped = [dict(tag=x["tag_name"], name=x.get("name") or x["tag_name"],
+                                    date=(x.get("published_at") or x["created_at"])[:10])
+                               for x in api(f"/repos/{USER}/{n}/releases?per_page=100") if not x.get("draft")]
+                    releases += len(shipped) - rel  # drafts are not shipped
+                    rel = len(shipped)
+                except Exception:
+                    shipped = []
+            per_repo[n] = dict(releases=rel, lines=sum(loc.values()), stars=r["stargazers_count"],
+                               commits=commits, tools=tools, created=r["created_at"][:10],
+                               pushed=r["pushed_at"][:10], languages=dict(loc.most_common(4)),
+                               shipped=shipped)
     return dict(
         generated=dt.date.today().isoformat(),
         joined=joined,
@@ -199,11 +296,17 @@ def hero(data, t):
     w, h = 1200, 420
     since = dt.date.fromisoformat(data["joined"]).strftime("%B %Y")
     body = f"""
-<text x="600" y="150" text-anchor="middle" font-size="30" font-weight="600" class="up sub" {d(0)}>titan717</text>
-<text x="600" y="238" text-anchor="middle" font-size="76" font-weight="700" letter-spacing="-2.4" class="up" {d(1)}>Ideas, shipped.</text>
-<text x="600" y="296" text-anchor="middle" font-size="26" font-weight="400" class="up sub" {d(2)}>Streaming apps, media APIs and calm messaging tools,</text>
-<text x="600" y="332" text-anchor="middle" font-size="26" font-weight="400" class="up sub" {d(3)}>designed and built end to end since {since}.</text>
+<text x="600" y="130" text-anchor="middle" font-size="30" font-weight="600" class="up sub" {d(0)}>titan717</text>
+<text x="600" y="218" text-anchor="middle" font-size="76" font-weight="700" letter-spacing="-2.4" class="up" {d(1)}>Ideas, shipped.</text>
+<text x="600" y="276" text-anchor="middle" font-size="26" font-weight="400" class="up sub" {d(2)}>Streaming apps, media APIs and calm messaging tools,</text>
+<text x="600" y="312" text-anchor="middle" font-size="26" font-weight="400" class="up sub" {d(3)}>designed and built end to end since {since}.</text>
 """
+    names = {"Panda.fun": "Panda.fun", "mercury": "Mercury", "ai.secrets": "the agents bridge"}
+    last = max(((x["date"], n, x["tag"]) for n, r in data["repos"].items() for x in r.get("shipped", [])), default=None)
+    if last:
+        when = dt.date.fromisoformat(last[0]).strftime("%-d %B")
+        body += (f'<g class="up" {d(4)}><text x="600" y="383" text-anchor="middle" font-size="19" font-weight="600" class="blue">'
+                 f'Latest release: {esc(names.get(last[1], last[1]))} {esc(last[2])}, {when}</text></g>')
     return svg(w, h, body, t, "titan717. Ideas, shipped.")
 
 
@@ -356,6 +459,173 @@ def languages(data, t):
     return svg(w, h, body, t, "Languages by lines of code", css)
 
 
+# ---------------------------------------------------------------- icons
+
+ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text())
+TOOL = {slug: (label, group) for slug, label, group, *_ in TOOLS}
+KEEP = {"javascript"}  # filled marks that read fine on any ground
+
+
+def _lum(hexs):
+    r, g, b = (int(hexs[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _contrast(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def _mix(hexs, to, k):
+    a = [int(hexs[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(to[i:i + 2], 16) for i in (0, 2, 4)]
+    return "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(a, b))
+
+
+def tint(slug, t):
+    hexs = ICONS[slug]["hex"].lower()
+    ground = t["chip"].lstrip("#")
+    if slug in KEEP:
+        return "#" + hexs
+    if _contrast(hexs, ground) >= 2.2:
+        return "#" + hexs
+    if t is THEMES["dark"]:
+        return "#" + (_mix(hexs, "ffffff", 0.55) if _lum(hexs) > 0.02 else "f5f5f7")
+    for k in (0.2, 0.35, 0.5, 0.65):
+        if _contrast(_mix(hexs, "000000", k), ground) >= 2.2:
+            return "#" + _mix(hexs, "000000", k)
+    return t["ink"]
+
+
+def glyph(slug, x, y, size, t):
+    k = size / 24
+    return (f'<path transform="translate({x:.1f} {y:.1f}) scale({k:.4f})" fill="{tint(slug, t)}" '
+            f'd="{ICONS[slug]["path"]}"/>')
+
+
+def tool_usage(data):
+    use = Counter()
+    for r in data["repos"].values():
+        use.update(set(r.get("tools", [])))
+    return use
+
+
+# ---------------------------------------------------------------- toolbox
+
+def toolbox(data, t):
+    use = tool_usage(data)
+    w, pad, icon = 1200, 48, 72
+    per_row = 9
+    col = (w - 2 * pad) / per_row
+    blocks, y, n = [], 0, 0
+    for gi, (group, blurb) in enumerate(GROUPS):
+        items = [s for s, lab, g, *_ in TOOLS if g == group and use[s]]
+        items.sort(key=lambda s: -use[s])
+        if not items:
+            continue
+        rows = (len(items) + per_row - 1) // per_row
+        h = 116 + rows * 150
+        parts = [f'<rect x="0" y="{y}" width="{w}" height="{h}" rx="28" fill="{t["tile"]}"/>',
+                 f'<g class="up" {d(gi, 0, 0.1)}><text x="{pad}" y="{y + 70}" font-size="30" font-weight="700" letter-spacing="-.8">{group}</text>'
+                 f'<text x="{w - pad}" y="{y + 70}" text-anchor="end" font-size="20" class="sub">{esc(blurb)}</text></g>']
+        for i, s in enumerate(items):
+            r, c = divmod(i, per_row)
+            cx = pad + c * col + col / 2
+            cy = y + 104 + r * 150
+            delay = 0.15 + gi * 0.1 + i * 0.035
+            lab = TOOL[s][0]
+            fs = 18 if len(lab) <= 10 else 15
+            uses = use[s]
+            parts.append(
+                f'<g class="pop" style="animation-delay:{delay:.2f}s">'
+                f'<rect x="{cx - icon / 2:.1f}" y="{cy}" width="{icon}" height="{icon}" rx="17" fill="{t["chip"]}"/>'
+                + glyph(s, cx - 18, cy + 18, 36, t) +
+                f'<text x="{cx:.1f}" y="{cy + icon + 30}" text-anchor="middle" font-size="{fs}" font-weight="600">{esc(lab)}</text>'
+                f'<text x="{cx:.1f}" y="{cy + icon + 53}" text-anchor="middle" font-size="16" class="sub">'
+                f'{uses} {"project" if uses == 1 else "projects"}</text></g>')
+            n += 1
+        blocks.append("".join(parts))
+        y += h + 20
+    hgt = y - 20
+    css = (".pop{animation:pop .6s cubic-bezier(.22,.61,.36,1) backwards}"
+           "@keyframes pop{from{opacity:0;transform:translateY(10px)}}")
+    return svg(w, hgt, "".join(blocks), t, f"Toolbox: {n} tools used across my repositories", css, bg=False)
+
+
+# ---------------------------------------------------------------- releases
+
+def shipping(data, t):
+    rows = [(n, r) for n, r in data["repos"].items() if r.get("shipped")]
+    rows.sort(key=lambda x: -len(x[1]["shipped"]))
+    start = dt.date.fromisoformat(data["joined"])
+    end = dt.date.fromisoformat(data["generated"])
+    span = max((end - start).days, 1)
+    w, pad = 1200, 48
+    tx0, tx1 = 290, 960
+    top = 150
+    rh = 104
+    h = top + len(rows) * rh + 64
+    X = lambda day: tx0 + (tx1 - tx0) * (day - start).days / span
+    body = [f'<rect width="{w}" height="{h}" rx="28" fill="{t["tile"]}"/>',
+            f'<g class="up" {d(0)}><text x="{pad}" y="78" font-size="26" font-weight="700" letter-spacing="-.6">Shipping, all the time.</text>'
+            f'<text x="{pad}" y="108" font-size="18" class="sub">{data["releases"]} releases since {start.strftime("%B")}. Each bar is one week.</text></g>']
+    m = dt.date(start.year, start.month, 1)
+    while m <= end:
+        if m >= start:
+            x = X(m)
+            body.append(f'<text x="{x:.1f}" y="{h - 34}" font-size="15" class="sub">{m.strftime("%b")}</text>')
+        m = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    names = {"Panda.fun": "Panda.fun", "mercury": "Mercury", "ai.secrets": "Agents bridge"}
+    wk0 = start - dt.timedelta(days=start.weekday())
+    nweeks = (end - wk0).days // 7 + 1
+    bw = (tx1 - tx0) / nweeks
+    weekly = {n: Counter((dt.date.fromisoformat(x["date"]) - wk0).days // 7 for x in r["shipped"]) for n, r in rows}
+    peak = max((max(c.values()) for c in weekly.values()), default=1)
+    for i, (n, r) in enumerate(rows):
+        y = top + i * rh + 70
+        rel = sorted(r["shipped"], key=lambda x: x["date"])
+        latest = rel[-1]
+        body.append(f'<g class="up" {d(i + 1)}><text x="{pad}" y="{y - 26}" font-size="21" font-weight="600">{esc(names.get(n, n))}</text>'
+                    f'<text x="{pad}" y="{y}" font-size="16" class="sub">{len(rel)} {"release" if len(rel) == 1 else "releases"}</text></g>')
+        for k in range(nweeks):
+            x = tx0 + k * bw + 3
+            v = weekly[n].get(k, 0)
+            hh = 4 if not v else max(10, 62 * v / peak)
+            fill = t["blue"] if v else t["empty"]
+            body.append(f'<rect class="bar" x="{x:.1f}" y="{y - hh:.1f}" width="{bw - 6:.1f}" height="{hh:.1f}" rx="{min(5, (bw - 6) / 2):.1f}" '
+                        f'fill="{fill}" style="animation-delay:{0.3 + k * 0.05:.2f}s"><title>{v} in week of {(wk0 + dt.timedelta(weeks=k)).strftime("%-d %b")}</title></rect>')
+            if v == peak and v > 1:
+                body.append(f'<text x="{x + (bw - 6) / 2:.1f}" y="{y - hh - 10:.1f}" text-anchor="middle" font-size="15" font-weight="600" class="up blue">{v}</text>')
+        ld = dt.date.fromisoformat(latest["date"]).strftime("%-d %b")
+        tag = latest["tag"] if len(latest["tag"]) <= 14 else latest["tag"][:13] + "…"
+        body.append(f'<g class="up" {d(i + 2)}><text x="{w - pad}" y="{y - 26}" text-anchor="end" font-size="19" font-weight="600">{esc(tag)}</text>'
+                    f'<text x="{w - pad}" y="{y}" text-anchor="end" font-size="16" class="sub">latest, {ld}</text></g>')
+    css = (".bar{animation:bar .7s cubic-bezier(.22,.61,.36,1) backwards;transform-box:fill-box;transform-origin:bottom}"
+           "@keyframes bar{from{transform:scaleY(0)}}")
+    return svg(w, h, "".join(body), t, f"{data['releases']} releases since joining", css, bg=False)
+
+
+# ---------------------------------------------------------------- buttons
+
+BUTTONS = [("portfolio", "Visit the portfolio", True), ("repos", "All repositories", False),
+           ("download", "Download Panda.fun", False)]
+
+
+def button(label, filled, t):
+    fs = 17
+    w = int(len(label) * fs * 0.56 + 56)
+    h = 44
+    if filled:
+        shape = f'<rect width="{w}" height="{h}" rx="22" fill="#0071e3"/>'
+        col = "#ffffff"
+    else:
+        shape = f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="21" fill="none" stroke="{t["blue"]}" stroke-width="1.5"/>'
+        col = t["blue"]
+    body = shape + f'<text x="{w / 2}" y="28.5" text-anchor="middle" font-size="{fs}" style="fill:{col}">{esc(label)}</text>'
+    return svg(w, h, body, t, label, bg=False)
+
+
 PROJECTS = [
     ("Panda.fun", "Panda.fun", "Your next favourite thing to watch.", "Android TV, phone, tablet and web.", "releases"),
     ("mercury", "Mercury", "Messages, docks and coding agents.", "Keyboard-first. Windows, Linux, Android.", "lines"),
@@ -367,20 +637,32 @@ PROJECTS = [
 
 
 def project(data, t, repo, name, line1, line2, metric):
-    w, h = 580, 300
+    w, h = 580, 360
     r = data["repos"].get(repo, {})
     if metric == "releases":
         big, unit = str(r.get("releases", 0)), "releases"
     else:
         big, unit = short(r.get("lines", 0)), "lines of code"
+    tools = [s for s in r.get("tools", []) if s in ICONS]
+    langs = [s for s in tools if TOOL[s][1] == "Languages"][:2]
+    rest = [s for s in tools if TOOL[s][1] != "Languages" and s not in ("githubactions", "eslint", "nodedotjs", "pnpm")]
+    marks = (langs + rest)[:8]
+    icons = "".join(f'<g class="up" style="animation-delay:{0.15 + i * 0.04:.2f}s">'
+                    f'<rect x="{40 + i * 56}" y="166" width="46" height="46" rx="12" fill="{t["chip"]}"/>'
+                    + glyph(s, 40 + i * 56 + 11, 177, 24, t) + f'<title>{esc(TOOL[s][0])}</title></g>'
+                    for i, s in enumerate(marks))
+    commits = r.get("commits")
+    side = (f'<text x="{w - 40}" y="298" text-anchor="end" font-size="34" font-weight="700" letter-spacing="-1">{fmt(commits)}</text>'
+            f'<text x="{w - 40}" y="330" text-anchor="end" font-size="18" class="sub">commits</text>') if commits else ""
     body = f"""
 <rect width="{w}" height="{h}" rx="28" fill="{t['tile']}"/>
 <g class="up" {d(0)}><text x="40" y="74" font-size="36" font-weight="700" letter-spacing="-1">{esc(name)}</text>
 <text x="40" y="110" font-size="21" font-weight="600">{esc(line1)}</text>
 <text x="40" y="138" font-size="19" class="sub">{esc(line2)}</text></g>
-<g class="up" {d(1)}><text x="38" y="240" font-size="64" font-weight="700" letter-spacing="-2.4">{big}</text>
-<text x="40" y="268" font-size="18" class="sub">{unit}</text></g>
-<g class="up" {d(2)}><text x="{w - 40}" y="268" text-anchor="end" font-size="19" class="blue">View project ›</text></g>"""
+{icons}
+<g class="up" {d(1)}><text x="38" y="302" font-size="64" font-weight="700" letter-spacing="-2.4">{big}</text>
+<text x="40" y="330" font-size="18" class="sub">{unit}</text></g>
+<g class="up" {d(2)}>{side}</g>"""
     return svg(w, h, body, t, f"{name}: {line1} {line2}", bg=False)
 
 
@@ -395,6 +677,11 @@ def main():
     for name, fn in (("hero", hero), ("stats", stats), ("activity", activity), ("languages", languages)):
         for theme, t in THEMES.items():
             (OUT / f"{name}-{theme}.svg").write_text(fn(data, t))
+    for theme, t in THEMES.items():
+        (OUT / f"toolbox-{theme}.svg").write_text(toolbox(data, t))
+        (OUT / f"shipping-{theme}.svg").write_text(shipping(data, t))
+        for key, label, filled in BUTTONS:
+            (OUT / f"btn-{key}-{theme}.svg").write_text(button(label, filled, t))
     for p in PROJECTS:
         for theme, t in THEMES.items():
             (OUT / f"project-{p[0].lower().replace('.', '-')}-{theme}.svg").write_text(project(data, t, *p))
