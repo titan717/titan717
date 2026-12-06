@@ -69,7 +69,8 @@ def api(path, raw=False):
                                           "Accept": "application/vnd.github+json",
                                           "User-Agent": "profile-builder"})
     with urllib.request.urlopen(req) as r:
-        return r if raw else json.load(r)
+        body = r.read().decode()
+        return _Resp(dict(r.headers), body) if raw else json.loads(body)
 
 
 def count(path):
@@ -80,7 +81,7 @@ def count(path):
     m = re.search(r'[?&]page=(\d+)>; rel="last"', link)
     if m:
         return int(m.group(1))
-    return len(json.loads(r.body)) if isinstance(r, _Resp) else len(json.load(r))
+    return len(json.loads(r.body))
 
 
 def graphql(q):
