@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="titan717. Ideas, shipped."><title>titan717. Ideas, shipped.</title><style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#1d1d1f}
+.sub{fill:#6e6e73}
+.blue{fill:#0071e3}
+.up{animation:up .9s cubic-bezier(.22,.61,.36,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect width="1200" height="420" rx="28" fill="#ffffff"/>
+<text x="600" y="150" text-anchor="middle" font-size="30" font-weight="600" class="up sub" style="animation-delay:0.00s">titan717</text>
+<text x="600" y="238" text-anchor="middle" font-size="76" font-weight="700" letter-spacing="-2.4" class="up" style="animation-delay:0.08s">Ideas, shipped.</text>
+<text x="600" y="296" text-anchor="middle" font-size="26" font-weight="400" class="up sub" style="animation-delay:0.16s">Streaming apps, media APIs and calm messaging tools,</text>
+<text x="600" y="332" text-anchor="middle" font-size="26" font-weight="400" class="up sub" style="animation-delay:0.24s">designed and built end to end since August 2026.</text>
+</svg>

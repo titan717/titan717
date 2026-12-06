@@ -1,17 +1,15 @@
-# Profile assets
+# Profile graphics
 
-This directory documents the TITAN717 profile asset system.
+`build.py` pulls live numbers from the GitHub API and writes the Apple-style SVGs in `assets/apple/`,
+each in a light and a dark version that the README swaps with `prefers-color-scheme`.
 
-## Assets
+```bash
+python3 scripts/build.py           # fetch fresh data (uses GITHUB_TOKEN, or the gh CLI)
+python3 scripts/build.py --cached  # redraw from assets/apple/data.json
+```
 
-- `../assets/profile/hero.svg` — animated introduction
-- `../assets/profile/divider.svg` — reusable section divider
-- `../assets/profile/footer.svg` — closing composition
-- `../assets/profile/projects/*.svg` — original project cards
-- `../assets/profile/fallback/hero-static.svg` — static hero fallback
+The `Refresh profile stats` workflow runs it every day at 06:00 IST.
 
-## Compatibility
-
-The SVGs are self-contained and use CSS animations only. They contain no JavaScript, external fonts, external images, or `foreignObject` elements. A `prefers-reduced-motion` rule disables animation for users who request reduced motion.
-
-Update project artwork only after verifying the project's current README, source code, and public positioning.
+The SVGs use system fonts only (SF Pro on Apple devices), no external images or scripts, and CSS
+entrance motion that is visible even where animation does not run and is switched off under
+`prefers-reduced-motion`.

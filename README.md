@@ -1,45 +1,33 @@
-# TITAN717
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/hero-dark.svg"><img src="assets/apple/hero-light.svg" alt="titan717. Ideas, shipped. Streaming apps, media APIs and calm messaging tools." width="100%"></picture></p>
 
-![TITAN717 — Building ideas into experiences. Animated terminal introduction with project showcase.](assets/profile/hero.svg)
+<p align="center">
+  <a href="https://titan717.github.io"><b>Portfolio</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/titan717?tab=repositories"><b>Repositories</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/titan717/Panda.fun/releases/latest"><b>Latest Panda.fun release</b></a>
+</p>
 
----
+<br>
 
-I'm an independent developer focused on turning ideas into polished products. I care about the full experience: the interface people use, the backend services that power it, and the small details that make software feel considered.
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/stats-dark.svg"><img src="assets/apple/stats-light.svg" alt="Commits, lines of code, releases and projects" width="100%"></picture></p>
 
-My work spans **streaming platforms, media infrastructure, web applications, backend APIs, and interactive products**.
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/activity-dark.svg"><img src="assets/apple/activity-light.svg" alt="Daily contribution calendar" width="100%"></picture></p>
 
-![Section divider](assets/profile/divider.svg)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/languages-dark.svg"><img src="assets/apple/languages-light.svg" alt="Languages by lines of code" width="100%"></picture></p>
 
-## Featured Projects
+<br>
 
-[![Panda.fun — movie, series, and anime streaming platform](assets/profile/projects/panda.svg)](https://github.com/titan717/Panda.fun)
+## Work
 
-[![Dawghwa — manhwa and manga project](assets/profile/projects/dawghwa.svg)](https://github.com/titan717/dawghwa)
+<p align="center"><a href="https://github.com/titan717/Panda.fun"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/project-panda-fun-dark.svg"><img src="assets/apple/project-panda-fun-light.svg" alt="Panda.fun project card" width="49%"></picture></a>&nbsp;<a href="https://github.com/titan717/mercury"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/project-mercury-dark.svg"><img src="assets/apple/project-mercury-light.svg" alt="Mercury project card" width="49%"></picture></a></p>
+<p align="center"><a href="https://github.com/titan717/dawghwa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/project-dawghwa-dark.svg"><img src="assets/apple/project-dawghwa-light.svg" alt="Dawghwa project card" width="49%"></picture></a>&nbsp;<a href="https://github.com/titan717/movieapi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/project-movieapi-dark.svg"><img src="assets/apple/project-movieapi-light.svg" alt="MovieAPI project card" width="49%"></picture></a></p>
+<p align="center"><a href="https://github.com/titan717/titanembed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/project-titanembed-dark.svg"><img src="assets/apple/project-titanembed-light.svg" alt="Titan Embed project card" width="49%"></picture></a>&nbsp;<a href="https://github.com/titan717/invstock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/apple/project-invstock-dark.svg"><img src="assets/apple/project-invstock-light.svg" alt="InvStock project card" width="49%"></picture></a></p>
 
-[![Titan Embed — movie and TV-show embedder](assets/profile/projects/titanembed.svg)](https://github.com/titan717/titanembed)
+<br>
 
-[![MovieAPI — normalized backend API for Panda.fun](assets/profile/projects/movieapi.svg)](https://github.com/titan717/movieapi)
+## How I build
 
-[![Mercury — keyboard-first messaging, team docks, and coding agents](assets/profile/projects/mercury.svg)](https://github.com/titan717/mercury)
+Every project is a product, not a demo. The interface, the API and the small details get the same care, and things ship when they work well and feel right.
 
-[![InvStock — investing game app](assets/profile/projects/invstock.svg)](https://github.com/titan717/invstock)
+React · Next.js · TypeScript · Node.js · Hono · Fastify · Go · Kotlin · Tailwind CSS · Vite · Vitest · Firebase · LiveKit · Vercel
 
-![Section divider](assets/profile/divider.svg)
+<br>
 
-## Technology Stack
-
-React · Next.js · TypeScript · JavaScript · Node.js · Hono · Zod · Vite · Tailwind CSS · Vitest · Firebase · TMDB API · Vercel · Git · GitHub
-
-![Section divider](assets/profile/divider.svg)
-
-## Philosophy
-
-Ship things that work well and feel right. Every project is a product — not a demo. The interface, the API, and the details all matter equally.
-
-![Section divider](assets/profile/divider.svg)
-
-## Connect
-
-[All repositories](https://github.com/titan717?tab=repositories) · [Panda.fun](https://github.com/titan717/Panda.fun) · [MovieAPI](https://github.com/titan717/movieapi) · [Mercury](https://github.com/titan717/mercury)
-
-![TITAN717 footer](assets/profile/footer.svg)
+<sub>Numbers are pulled from the GitHub API and refreshed daily by <a href="scripts/build.py">scripts/build.py</a>. Lines of code are non-blank source lines in my own public repositories.</sub>
