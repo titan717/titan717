@@ -1,22 +1,22 @@
 {
  "generated": "2026-12-06",
  "joined": "2026-08-19",
- "commits": 2130,
+ "commits": 2132,
  "pulls": 150,
- "contributions": 2304,
+ "contributions": 2306,
  "active_repos": 16,
  "public_repos": 16,
- "releases": 70,
- "lines": 264213,
+ "releases": 71,
+ "lines": 266539,
  "languages": {
   "TypeScript": 181997,
-  "CSS": 35973,
+  "CSS": 36276,
   "Go": 32123,
-  "JavaScript": 6293,
-  "Python": 2703,
+  "JavaScript": 6433,
+  "Python": 3652,
+  "HTML": 2262,
   "Kotlin": 2035,
   "Shell": 1617,
-  "HTML": 1328,
   "Java": 93,
   "Rust": 51
  },
@@ -223,7 +223,7 @@
    "shipped": []
   },
   "mercury": {
-   "releases": 1,
+   "releases": 2,
    "lines": 106662,
    "stars": 2,
    "commits": 137,
@@ -264,6 +264,11 @@
     "JavaScript": 2913
    },
    "shipped": [
+    {
+     "tag": "v2026.12.4",
+     "name": "Mercury 2026.12.4",
+     "date": "2026-12-06"
+    },
     {
      "tag": "v2026.12.3",
      "name": "Mercury 2026.12.3",
@@ -672,9 +677,9 @@
   },
   "titan717": {
    "releases": 0,
-   "lines": 348,
+   "lines": 605,
    "stars": 1,
-   "commits": 13,
+   "commits": 14,
    "tools": [
     "python",
     "githubactions"
@@ -682,26 +687,28 @@
    "created": "2026-11-15",
    "pushed": "2026-12-06",
    "languages": {
-    "Python": 348
+    "Python": 605
    },
    "shipped": []
   },
   "titan717.github.io": {
    "releases": 0,
-   "lines": 641,
+   "lines": 2710,
    "stars": 1,
-   "commits": 5,
+   "commits": 6,
    "tools": [
     "javascript",
+    "python",
     "css",
     "html5"
    ],
    "created": "2026-08-19",
    "pushed": "2026-12-06",
    "languages": {
-    "CSS": 254,
-    "HTML": 223,
-    "JavaScript": 164
+    "HTML": 1157,
+    "Python": 692,
+    "CSS": 557,
+    "JavaScript": 304
    },
    "shipped": []
   },
@@ -1199,7 +1206,7 @@
   },
   {
    "date": "2026-12-06",
-   "contributionCount": 49
+   "contributionCount": 51
   }
  ]
 }
