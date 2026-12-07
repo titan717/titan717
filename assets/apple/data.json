@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "joined": "2026-08-19",
- "commits": 2132,
+ "commits": 2137,
  "pulls": 150,
- "contributions": 2306,
+ "contributions": 2311,
  "active_repos": 16,
  "public_repos": 16,
- "releases": 71,
- "lines": 266539,
+ "releases": 72,
+ "lines": 270795,
  "languages": {
-  "TypeScript": 181997,
-  "CSS": 36276,
+  "TypeScript": 184574,
+  "CSS": 37904,
   "Go": 32123,
-  "JavaScript": 6433,
+  "JavaScript": 6484,
   "Python": 3652,
   "HTML": 2262,
   "Kotlin": 2035,
@@ -64,9 +64,9 @@
   },
   "api.secrets": {
    "releases": 0,
-   "lines": 20140,
+   "lines": 20360,
    "stars": 1,
-   "commits": 60,
+   "commits": 62,
    "tools": [
     "typescript",
     "css",
@@ -90,7 +90,7 @@
    "created": "2026-11-26",
    "pushed": "2026-12-06",
    "languages": {
-    "TypeScript": 18403,
+    "TypeScript": 18623,
     "CSS": 1588,
     "Shell": 84,
     "JavaScript": 37
@@ -223,10 +223,10 @@
    "shipped": []
   },
   "mercury": {
-   "releases": 2,
-   "lines": 106662,
+   "releases": 3,
+   "lines": 110698,
    "stars": 2,
-   "commits": 137,
+   "commits": 140,
    "tools": [
     "typescript",
     "go",
@@ -256,14 +256,19 @@
     "eslint"
    ],
    "created": "2026-11-24",
-   "pushed": "2026-12-06",
+   "pushed": "2026-12-07",
    "languages": {
-    "TypeScript": 48293,
+    "TypeScript": 50650,
     "Go": 32123,
-    "CSS": 20083,
-    "JavaScript": 2913
+    "CSS": 21711,
+    "JavaScript": 2964
    },
    "shipped": [
+    {
+     "tag": "v2026.12.5",
+     "name": "Mercury v0.6 (build 2026.12.5)",
+     "date": "2026-12-06"
+    },
     {
      "tag": "v2026.12.4",
      "name": "Mercury 2026.12.4",
@@ -325,7 +330,7 @@
     "eslint"
    ],
    "created": "2026-08-23",
-   "pushed": "2026-11-30",
+   "pushed": "2026-12-07",
    "languages": {
     "TypeScript": 25916,
     "CSS": 2873,
@@ -679,7 +684,7 @@
    "releases": 0,
    "lines": 605,
    "stars": 1,
-   "commits": 14,
+   "commits": 15,
    "tools": [
     "python",
     "githubactions"
@@ -1206,7 +1211,11 @@
   },
   {
    "date": "2026-12-06",
-   "contributionCount": 51
+   "contributionCount": 56
+  },
+  {
+   "date": "2026-12-07",
+   "contributionCount": 0
   }
  ]
 }
