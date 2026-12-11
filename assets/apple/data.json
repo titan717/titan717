@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "joined": "2026-08-19",
- "commits": 2174,
+ "commits": 2183,
  "pulls": 150,
- "contributions": 2348,
+ "contributions": 2378,
  "active_repos": 16,
  "public_repos": 16,
- "releases": 72,
- "lines": 272110,
+ "releases": 76,
+ "lines": 273543,
  "languages": {
-  "TypeScript": 185654,
-  "CSS": 37958,
+  "TypeScript": 186963,
+  "CSS": 38082,
   "Go": 32123,
   "JavaScript": 6603,
   "Python": 3701,
@@ -64,9 +64,9 @@
   },
   "api.secrets": {
    "releases": 0,
-   "lines": 21047,
+   "lines": 21937,
    "stars": 1,
-   "commits": 63,
+   "commits": 66,
    "tools": [
     "typescript",
     "css",
@@ -88,9 +88,9 @@
     "vitest"
    ],
    "created": "2026-11-26",
-   "pushed": "2026-12-10",
+   "pushed": "2026-12-11",
    "languages": {
-    "TypeScript": 19310,
+    "TypeScript": 20200,
     "CSS": 1588,
     "Shell": 84,
     "JavaScript": 37
@@ -223,10 +223,10 @@
    "shipped": []
   },
   "mercury": {
-   "releases": 3,
-   "lines": 111326,
+   "releases": 7,
+   "lines": 111869,
    "stars": 2,
-   "commits": 176,
+   "commits": 182,
    "tools": [
     "typescript",
     "go",
@@ -256,14 +256,34 @@
     "eslint"
    ],
    "created": "2026-11-24",
-   "pushed": "2026-12-10",
+   "pushed": "2026-12-11",
    "languages": {
-    "TypeScript": 51043,
+    "TypeScript": 51462,
     "Go": 32123,
-    "CSS": 21765,
+    "CSS": 21889,
     "JavaScript": 3083
    },
    "shipped": [
+    {
+     "tag": "v2026.12.7",
+     "name": "Mercury v0.7 (build 2026.12.7)",
+     "date": "2026-12-11"
+    },
+    {
+     "tag": "native-v0.7.0",
+     "name": "Mercury native 0.7.0",
+     "date": "2026-12-11"
+    },
+    {
+     "tag": "native-v0.6.0",
+     "name": "Mercury native 0.6.0",
+     "date": "2026-12-10"
+    },
+    {
+     "tag": "native-appcast",
+     "name": "Native appcast",
+     "date": "2026-12-10"
+    },
     {
      "tag": "v2026.12.5",
      "name": "Mercury v0.6 (build 2026.12.5)",
@@ -684,7 +704,7 @@
    "releases": 0,
    "lines": 605,
    "stars": 1,
-   "commits": 19,
+   "commits": 20,
    "tools": [
     "python",
     "githubactions"
@@ -1228,6 +1248,10 @@
   {
    "date": "2026-12-10",
    "contributionCount": 37
+  },
+  {
+   "date": "2026-12-11",
+   "contributionCount": 30
   }
  ]
 }
