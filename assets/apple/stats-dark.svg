@@ -14,7 +14,7 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Te
 <text x="44" y="330" font-size="150" font-weight="700" letter-spacing="-6">2,183</text>
 <text x="48" y="400" font-size="22" class="sub">across 16 repositories, plus</text>
 <text x="48" y="432" font-size="22" class="sub">150 pull requests merged and opened.</text>
-<text x="48" y="500" font-size="22" font-weight="600" class="blue">2,378 contributions in total</text>
+<text x="48" y="500" font-size="22" font-weight="600" class="blue">2,425 contributions in total</text>
 </g>
 <g class="up" style="animation-delay:0.08s">
 <rect x="600" y="0" width="600" height="270.0" rx="28" fill="#1d1d1f"/>
