@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "joined": "2026-08-19",
- "commits": 2183,
+ "commits": 2276,
  "pulls": 150,
- "contributions": 2651,
- "active_repos": 16,
- "public_repos": 16,
- "releases": 76,
- "lines": 273543,
+ "contributions": 2735,
+ "active_repos": 17,
+ "public_repos": 17,
+ "releases": 82,
+ "lines": 282002,
  "languages": {
-  "TypeScript": 186963,
-  "CSS": 38082,
+  "TypeScript": 188866,
+  "CSS": 38575,
   "Go": 32123,
-  "JavaScript": 6603,
-  "Python": 3701,
-  "HTML": 2262,
-  "Kotlin": 2038,
-  "Shell": 1627,
+  "JavaScript": 10735,
+  "HTML": 3988,
+  "Python": 3843,
+  "Kotlin": 2080,
+  "Shell": 1648,
   "Java": 93,
   "Rust": 51
  },
@@ -256,7 +256,7 @@
     "eslint"
    ],
    "created": "2026-11-24",
-   "pushed": "2026-12-14",
+   "pushed": "2026-12-21",
    "languages": {
     "TypeScript": 51462,
     "Go": 32123,
@@ -323,6 +323,64 @@
    },
    "shipped": []
   },
+  "oscar-study": {
+   "releases": 6,
+   "lines": 8459,
+   "stars": 1,
+   "commits": 98,
+   "tools": [
+    "typescript",
+    "javascript",
+    "kotlin",
+    "python",
+    "css",
+    "html5",
+    "react",
+    "nextdotjs",
+    "nodedotjs",
+    "githubactions"
+   ],
+   "created": "2026-12-17",
+   "pushed": "2026-12-21",
+   "languages": {
+    "JavaScript": 4132,
+    "TypeScript": 1903,
+    "HTML": 1726,
+    "CSS": 493
+   },
+   "shipped": [
+    {
+     "tag": "v1.4.0",
+     "name": "Dasu v1.4.0",
+     "date": "2026-12-21"
+    },
+    {
+     "tag": "v1.3.0",
+     "name": "Dasu v1.3.0",
+     "date": "2026-12-21"
+    },
+    {
+     "tag": "v1.2.0",
+     "name": "Dasu v1.2.0",
+     "date": "2026-12-20"
+    },
+    {
+     "tag": "v1.1.0",
+     "name": "Dasu v1.1.0",
+     "date": "2026-12-20"
+    },
+    {
+     "tag": "v1.0.0",
+     "name": "Dasu v1.0.0",
+     "date": "2026-12-20"
+    },
+    {
+     "tag": "papers",
+     "name": "Dasu past papers library",
+     "date": "2026-12-20"
+    }
+   ]
+  },
   "Panda.fun": {
    "releases": 68,
    "lines": 32615,
@@ -350,7 +408,7 @@
     "eslint"
    ],
    "created": "2026-08-23",
-   "pushed": "2026-12-17",
+   "pushed": "2026-12-21",
    "languages": {
     "TypeScript": 25916,
     "CSS": 2873,
@@ -704,13 +762,13 @@
    "releases": 0,
    "lines": 605,
    "stars": 1,
-   "commits": 30,
+   "commits": 31,
    "tools": [
     "python",
     "githubactions"
    ],
    "created": "2026-11-15",
-   "pushed": "2026-12-19",
+   "pushed": "2026-12-20",
    "languages": {
     "Python": 605
    },
@@ -1287,7 +1345,11 @@
   },
   {
    "date": "2026-12-20",
-   "contributionCount": 0
+   "contributionCount": 63
+  },
+  {
+   "date": "2026-12-21",
+   "contributionCount": 21
   }
  ]
 }
